@@ -1,4 +1,4 @@
-Due to the current project having its most and not all of it's core logic pulled out to a library, contributions can get a little hairy. 
+Due to the current project having most if not all of it's core logic pulled out to a library, contributions can get a little hairy. 
 
 This page should help clear that up a bit.
 
