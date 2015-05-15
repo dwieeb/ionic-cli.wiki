@@ -1,6 +1,6 @@
 First, clone the Ionic-CLI repo. Then `cd ionic-cli`, `npm link` - once this is done, you should be able to use `ionic` from your command prompt.
 
-## Modifying and ionic app lib
+## Modifying the ionic app lib
 
 If you plan on making modifications to the `ionic-app-lib` - clone [that repo](https://github.com/driftyco/ionic-app-lib). Then `cd ionic-app-lib`, and run `npm link`. This should run `npm install` to get `node_modules`, then install a global link to the `ionic-app-lib` in your user npm directory.
 
