@@ -1,7 +1,3 @@
-Ionic-CLI
-
-This wiki is to assist any users in understanding the Ionic CLI project.
-
 ## About the project
 
 The CLI was first built with everything contained in one project. The idea came about - how do we improve the project to make components of the CLI reusable? 
@@ -15,10 +11,6 @@ This is specified by the `package.json` file with the `bin` attribute. In the Io
 This file is just JavaScript, setting first the terminal title to 'ionic', pulling off the args from the command line (using optimist), and then running the `IonicCli.run` method with those arguments.
 
 This was done to help improve testing - now we can saturate those args with what we want and test based off of those instead of dealing with parsing command line arguments.
-
-### The Cli module
-
-
 
 ### Tasks / Commands
 
@@ -49,5 +41,41 @@ Each task/command specifies its name, a title in the help menu, a quick help sum
       '--io-app-id': 'The Ionic.io app ID to use'
     },
     module: './ionic/start'
+  }
+```
+
+For each command that there is, there is a file as specified in its `module` from the `lib` directory.
+
+
+## Command / Task structure
+
+The structure of any command from the CLI looks as follows:
+
+```
+var Task = require('./task').Task;
+var IonicTask = function() {};
+
+IonicTask.prototype = new Task();
+
+IonicTask.prototype.run = function(ionic, argv) {
+  // Get a reference to the main CLI module, as well as the passed arguments.
+};
+
+exports.IonicTask = IonicTask;
+```
+
+Then, the commands are invoked as follows from the CLI module:
+
+```
+  try {
+    ... snip ...
+    var taskModule = Cli.lookupTask(taskSetting.module);
+    var taskInstance = new taskModule();
+    var promise = taskInstance.run(Cli, argv);
+    return promise;
+  } catch (ex) {
+    IonicAppLib.events.emit('verbose', 'Cli.Run - Error', ex);
+    IonicAppLib.events.emit('verbose', 'Cli.run stack - ', ex.stack);
+    return Utils.fail(ex);
   }
 ```
