@@ -3,3 +3,5 @@ Random visitor: This page should really not editable for me...
 Second Random Visitor: Yes, i agree
 
 Third visitor: Please, put something useful here!
+
+Fourth humanoid: The usefulness of this page is called into question, especially since I am redirected here after trying +ionic add platform android+ and receive an error message that the command is deprecated and I should use NPM instead of bower to add the platform
